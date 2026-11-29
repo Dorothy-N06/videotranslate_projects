@@ -1,0 +1,43 @@
+body {
+  margin: 0;
+  padding: 2rem;
+  max-width: 480px;
+  margin-inline: auto;
+  font-family: "Segoe UI", sans-serif;
+  color: #1f2933;
+  background: #ffffff;
+}
+
+h1 { font-size: 1.4rem; margin-bottom: 1rem; }
+
+button {
+  padding: 0.6rem 1.2rem;
+  margin-right: 0.75rem;
+  border: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: #FFc5d3;
+  color: black;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#statusMessage {
+  min-height: 1.4em;
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+#transcript {
+  min-height: 2rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  background: rgb(232, 208, 231);
+}
+
+audio { width: 100%; margin-top: 0.5rem; }

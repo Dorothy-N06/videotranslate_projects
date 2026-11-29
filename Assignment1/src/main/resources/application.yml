@@ -1,0 +1,14 @@
+server:
+  shutdown: graceful
+spring:
+  application:
+    name: Assignment1
+  profiles:
+    default: local
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 21MB
+  threads:
+    virtual:
+      enabled: true
