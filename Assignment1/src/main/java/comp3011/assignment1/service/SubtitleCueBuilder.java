@@ -17,6 +17,7 @@ public final class SubtitleCueBuilder {
         if (words == null || words.isEmpty()) {
             return cues;
         }
+        
         StringBuilder firstLine = new StringBuilder();
         StringBuilder secondLine = new StringBuilder();
         double cueStart = words.get(0).start();

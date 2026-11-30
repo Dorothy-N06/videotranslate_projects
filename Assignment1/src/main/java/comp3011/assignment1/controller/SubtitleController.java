@@ -22,6 +22,7 @@ public class SubtitleController {
 			value = "/api/v1/subtitles", 
 			consumes = MediaType.MULTIPART_FORM_DATA_VALUE
 	)
+	
 	public ResponseEntity<SubtitleResponse> createSubtitle(
 			
 			@RequestPart(value = "audio", required = false)
@@ -29,6 +30,7 @@ public class SubtitleController {
 			MultipartFile audioFile) 
 	
 	throws IOException{
+		
 		if (audioFile == null || audioFile.isEmpty()) {
 			// return bad request 400; 
 			return ResponseEntity.badRequest().body(null);

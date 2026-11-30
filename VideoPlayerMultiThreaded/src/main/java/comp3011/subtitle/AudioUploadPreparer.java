@@ -11,6 +11,7 @@ import org.bytedeco.javacv.FFmpegFrameRecorder;
 import org.bytedeco.javacv.Frame;
 
 public class AudioUploadPreparer {
+	
 	//Add the limit for the upload and method prepare. 
 	private static final long MAX_UPLOAD_BYTES = 18L * 1024 * 1024;
     public record PreparedAudio(
@@ -20,14 +21,13 @@ public class AudioUploadPreparer {
             boolean temporary)
     {}
     
-    
-    
     public PreparedAudio prepare(Path mediaPath) throws Exception{
     	if (mediaPath == null) {
     		throw new IllegalArgumentException("Media file does not exist");
     	}
     	String contentType = contentTypeFor(mediaPath);
     	long size = java.nio.file.Files.size(mediaPath);
+    	
     	// If the input is audio, small, upload directly
     	if (contentType.startsWith("audio/") && size <= MAX_UPLOAD_BYTES) {
     		
@@ -39,9 +39,9 @@ public class AudioUploadPreparer {
     		);
     	}
     	//Video/audio too large: extract into m4a.
+    	// Create an empty audio file with the prefix stars with comp3011-subtitle and the suffix ends with m4a
     	Path temporaryAudio = java.nio.file.Files.createTempFile(
     			"comp3011-subtitle-", ".m4a");
-    	
         try {
             extractAudioToM4a(mediaPath, temporaryAudio);
 
@@ -51,69 +51,72 @@ public class AudioUploadPreparer {
                 );
             }
             return new PreparedAudio(temporaryAudio, baseName(mediaPath) + ".m4a", "audio/mp4", true);
+            
     	} catch (Exception exception) {
     		java.nio.file.Files.deleteIfExists(temporaryAudio);
             throw exception;
     	}
-    	
-    	
     }
     
     private void extractAudioToM4a(
     		Path inputMedia,
     		Path outputAudio
     		) throws Exception {
-    	// FFmpegFrameGrabber reads the orignal media
+    	
+    	// FFmpegFrameGrabber reads the original media. 
     	 try (FFmpegFrameGrabber grabber =
-    	            new FFmpegFrameGrabber(inputMedia.toFile())) {
+    	            new FFmpegFrameGrabber(inputMedia.toFile())) // Convert the Path into a file. 
+    	 {
     		 grabber.start();
     		 
     		 if(!grabber.hasAudio() || grabber.getAudioChannels() <= 0) {
     			 throw new IllegalStateException("This media file does not contain an audio track");
     		 }
-    		 // Only get the audio samples
+    		 // Only get the audio samples not the video to reduce then storage. 
+    		 int audioChannels = grabber.getAudioChannels();
     		 int sampleRate = grabber.getSampleRate();
     		 if (sampleRate <= 0) {
     			    sampleRate = 44_100;
     			}
-    			int audioChannels = grabber.getAudioChannels();
-    			try (
-    					// Write audio into M4A/AAC bitrate 96 kbps, much smaller. 
+    			try (  // Write audio into M4A/AAC bitrate 96 kbps, much smaller. 
     					FFmpegFrameRecorder recorder = new FFmpegFrameRecorder(outputAudio.toFile(), audioChannels))
-    					{
+    					{   // Set the format configuration and the audio quality 
 		    	            recorder.setFormat("ipod");
+		    	            //How to encode audio data
 		    	            recorder.setAudioCodec(avcodec.AV_CODEC_ID_AAC);
 		    	            recorder.setSampleRate(sampleRate);
 		    	            recorder.setAudioChannels(audioChannels);
 		    	            recorder.setAudioBitrate(96_000);
 		    	            recorder.start();
+		    	            
 		    	            try {
+		    	            	// Extract progress, initialise the Frame object to store the data read from media. 
 		    	            	Frame audioFrame;
-		    	            	while ((audioFrame = grabber.grabSamples()) != null){
+		    	            	// Read all the SAMEPLE
+		    	            	while ((audioFrame = grabber.grabSamples()) != null)
+		    	            	{
 		    	            		if (audioFrame.samples == null) {
 		    	            			continue;
 		    	            		}
+		    	            		//Get the current timestamp of the media, then set to the recorder. 
 		    	            		recorder.setTimestamp(grabber.getTimestamp());
 		    	            		recorder.recordSamples(
-		    	            				sampleRate,
-		    	            				audioChannels,
-		    	            				audioFrame.samples
-		    	            				);
+						    	            				sampleRate,
+						    	            				audioChannels,
+						    	            				audioFrame.samples
+						    	            				);
 		    	            	}
-		    	            }finally {recorder.stop();}
+		    	            }
+		    	            
+		    	            finally {recorder.stop();}
     					};
-    		 
     	 }
     	
     	
     }
     
     private String contentTypeFor(Path file) throws IOException {
-    	String type = Files.probeContentType(file);
-    	if (type!= null) {
-    		return type;
-    	}
-   
+    	
     	String name = file.getFileName()
     			.toString()
     			.toLowerCase();
@@ -129,6 +132,12 @@ public class AudioUploadPreparer {
         if (name.endsWith(".webm")) {
             return "audio/webm";
         }
+     //Fall back if cannot recognise the file type.  
+    	String type = Files.probeContentType(file);
+    	
+    	if (type!= null) {
+    		return type;
+    	}
         return "application/octet-stream";
     	
     }

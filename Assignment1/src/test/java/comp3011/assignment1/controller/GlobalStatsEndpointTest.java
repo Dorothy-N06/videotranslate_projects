@@ -1,6 +1,7 @@
 package comp3011.assignment1.controller;
 
 import comp3011.assignment1.service.ServerService;
+import comp3011.assignment1.service.SubtitleCache;
 import comp3011.assignment1.service.SubtitleService;
 
 import org.junit.jupiter.api.Test;
@@ -48,13 +49,14 @@ public class GlobalStatsEndpointTest {
 				),
 				List.of()
 		);
+		SubtitleCache subtitleCache = new SubtitleCache();
 		SubtitleTranscriptionClient fakeClient = new SubtitleTranscriptionClient() {
 			@Override
 			public WhisperVerboseResponse transcribe(AudioUpload audio) {
 				return response;
 			}
 		};
-		SubtitleService service = new SubtitleService(fakeClient);
+		SubtitleService service = new SubtitleService(fakeClient, subtitleCache);
 		AudioUpload audio = new AudioUpload(new byte[] {1}, "test.webm", "audio/webm");
 		SubtitleResponse result = service.createSubtitle(audio);
 		assertEquals(3, result.cues().size());

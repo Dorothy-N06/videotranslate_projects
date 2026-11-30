@@ -25,14 +25,14 @@ public class SubtitleServiceTest {
 						),
 				List.of()
 		);
+		SubtitleCache subtitleCache = new SubtitleCache();
 		SubtitleTranscriptionClient fakeClient = new SubtitleTranscriptionClient() {
 			@Override 
 			public WhisperVerboseResponse transcribe(AudioUpload audio) {
 				return response;
 			}
-			
 		};
-		SubtitleService service = new SubtitleService(fakeClient);
+		SubtitleService service = new SubtitleService(fakeClient, subtitleCache);
 		AudioUpload audio = new AudioUpload(new byte[] {1,2,3}, "test.webm", "audio/webm");
 		SubtitleResponse result = service.createSubtitle(audio);
 		
@@ -46,8 +46,6 @@ public class SubtitleServiceTest {
 		assertEquals(2.0, result.cues().get(1).startSeconds());
 		assertEquals(3.5, result.cues().get(1).endSecond());
 		assertEquals(" Testing second sentence. ", result.cues().get(1).text());
-		
-		
 	}
 
 }

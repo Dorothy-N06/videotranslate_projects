@@ -9,6 +9,7 @@ public class SubtitleTimeline {
 	private final List<SubtitleCue> sortedCues;
 	
 	public SubtitleTimeline(List<SubtitleCue> sourceCues) {
+		
 		List<SubtitleCue> sorted = new ArrayList<>(sourceCues);
 		sorted.sort(Comparator.comparingLong(SubtitleCue::startUs));
 		this.sortedCues = sorted;
@@ -19,7 +20,6 @@ public class SubtitleTimeline {
 			if (cue.contains(mediaTimestampUs)) {
 				return cue;
 				}
-			
 		}
 		return null;
 	}

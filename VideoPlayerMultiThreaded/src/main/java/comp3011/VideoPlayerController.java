@@ -43,9 +43,11 @@ import javafx.scene.input.KeyEvent;
  * </p>
  */
 public class VideoPlayerController {
+	
     private final VideoPlayerModel model;
     private final VideoPlayerView view;
     private final BiConsumer<Integer, Integer> videoSizeChangedHandler;
+    
     // A background for thread to prepare the request and read the subtitle JSON
     private final ExecutorService subtitleExecutor;
     //Save the subtitle timeline in current; initially is null because havent subtitle. 
@@ -60,17 +62,16 @@ public class VideoPlayerController {
     private boolean subtitleLoadInProgress;
     
     public VideoPlayerController(
+    		
             boolean audioEnabled,
             List<FrameProcessor> frameProcessors,
             BiConsumer<Integer, Integer> videoSizeChangedHandler,
             boolean subtitlesInitiallyEnabled) 
     {
         this.videoSizeChangedHandler = videoSizeChangedHandler;
+        this.subtitleVisible = subtitlesInitiallyEnabled;
         this.subtitleExecutor = Executors.newSingleThreadExecutor();
         this.subtitleTimeline = new AtomicReference<>();
-
-        this.subtitleVisible = subtitlesInitiallyEnabled;
-        
         
         
         this.subtitleClient = new SubtitleClient( 
@@ -133,6 +134,7 @@ public class VideoPlayerController {
     		setSubtitleTextIfChanged("");
     		return;
     	}
+    	
     	SubtitleTimeline timeline = subtitleTimeline.get();
     	if (timeline == null){
     		setSubtitleTextIfChanged("");
@@ -140,6 +142,7 @@ public class VideoPlayerController {
     	}
     	
     	SubtitleCue cue = timeline.cueAt(mediaTimestampUs);
+    	
     	if (cue == null) {
     		setSubtitleTextIfChanged("");
     	} else {
@@ -185,43 +188,30 @@ public class VideoPlayerController {
     public void play(File file) {
     	
         view.setPlaybackControlsDisabled(false);
+        
         // Reset by removing the timeline of the previous video
         subtitleTimeline.set(null);
-        
         subtitleLoadInProgress = false;
+        //Converts a file's relative path into a full path starting from the root. 
         subtitleMediaFile = file.getAbsoluteFile();
-        
-        
+        //Reset these subtitle state when opening the video. 
+
         lastSubtitleText = "";
+        view.setSubtitleText("");
         lastMediaTimestampUs = -1;
-        view.setSubtitleStatus(subtitleVisible
-                ? "Subtitles loading..."
-                : "Subtitles off");
-        //loadDemoSubtitles();
-        model.play(file);
         
+        if (subtitleVisible) {
+            view.setSubtitleStatus("Subtitles loading...");
+        } else {
+            view.setSubtitleStatus("Subtitles off");
+        }
+        //loadDemoSubtitles();
+        
+        model.play(file);
 
         if (subtitleVisible) {
             ensureSubtitleTimelineLoaded(subtitleMediaFile);
         }
-        
-        // Running the background
-//        subtitleClient.requestTimeline(file.toPath())
-//        .thenAccept(timeline -> javafx.application.Platform.runLater(() -> {
-//                    subtitleTimeline.set(timeline);
-//                    if (lastMediaTimestampUs >= 0) {
-//                        updateSubtitleForTimestamp(
-//                                lastMediaTimestampUs);
-//                        } })
-//        ) .exceptionally(error -> { 
-//        	error.printStackTrace();
-//        	javafx.application.Platform.runLater(() -> {
-//                subtitleTimeline.set(null);
-//                view.setSubtitleText("");
-//                view.setStatus("Subtitles unavailable");
-//            });
-//            return null;
-//        });
     }
     
     private void ensureSubtitleTimelineLoaded(File file) {
@@ -232,12 +222,13 @@ public class VideoPlayerController {
         }
 
         File requestedFile = file.getAbsoluteFile();
+        
         subtitleLoadInProgress = true;
         view.setSubtitleStatus("Subtitles loading...");
 
         subtitleClient.requestTimeline(requestedFile.toPath())
                 .thenAccept(timeline -> javafx.application.Platform.runLater(() -> {
-                    // Ignore an old request if another video was opened.
+                    // Extension: Ignore an old request if another video was opened.
                     if (!requestedFile.equals(subtitleMediaFile)) {
                         return;
                     }
@@ -249,7 +240,10 @@ public class VideoPlayerController {
                     if (subtitleVisible && lastMediaTimestampUs >= 0) {
                         updateSubtitleForTimestamp(lastMediaTimestampUs);
                     }
-                }))
+                }
+                
+                )
+                		)
                 .exceptionally(error -> {
                     javafx.application.Platform.runLater(() -> {
                         if (!requestedFile.equals(subtitleMediaFile)) {
@@ -320,7 +314,7 @@ public class VideoPlayerController {
     private void onAudioOutputStateChanged(boolean audioOutputEnabled) {
         view.showAudioEnabled(audioOutputEnabled);
     }
-    
+    // Testing the Subtitbles without touching the real subtitle Client. 
     private void loadDemoSubtitles() {
         subtitleTimeline.set(
                 new SubtitleTimeline(List.of(

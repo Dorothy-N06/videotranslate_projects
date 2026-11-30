@@ -59,7 +59,7 @@ public class OpenAISttClient implements SubtitleTranscriptionClient  {
 		
 		MultiValueMap<String, Object> multipartBody =
 		        new LinkedMultiValueMap<>();
-
+		// 
 		multipartBody.add("file", filePart);
 		multipartBody.add("model", MODEL);
 		multipartBody.add("response_format", "verbose_json");

@@ -217,9 +217,9 @@ public class VideoPlayerModel {
         startPlayback(grabTimestampUs, pauseRequested, logicalTimestampUs);
     }
 
-    private void startPlayback(long startTimestampUs, boolean initiallyPaused, long initialRelativeSeekBaseUs) {
+    private void startPlayback(long startTimestampUs, boolean initiallyPaused, long initialRelativeSeekBaseUs) 
+    {
         closePlaybackResources();
-
         pauseRequested = initiallyPaused;
         needFrameWhilePaused = initiallyPaused;
         currentTimestampUs = initialRelativeSeekBaseUs != NO_SEEK_REQUEST
@@ -251,6 +251,7 @@ public class VideoPlayerModel {
         grabber = new FFmpegFrameGrabber(videoFile);
         grabber.setImageMode(FrameGrabber.ImageMode.COLOR);
         grabber.setSampleMode(FrameGrabber.SampleMode.SHORT);
+        
         grabber.start();
 
         notifyVideoSizeChanged(grabber.getImageWidth(), grabber.getImageHeight());

@@ -42,31 +42,31 @@ public class SubtitleClient {
     	return CompletableFuture
                 .supplyAsync(
                         () -> {
-                            try {
-                                return audioUploadPreparer.prepare(mediaPath);
-                            } catch (Exception exception) {
-                                throw new IllegalStateException(
-                                        "Audio preparation failed.",
-                                        exception
-                                );
-                            }
-                        },
-                        executor
-                )
+	                            try {
+	                                return audioUploadPreparer.prepare(mediaPath);
+	                            } catch (Exception exception) {
+	                                throw new IllegalStateException(
+	                                        "Audio preparation failed.",
+	                                        exception
+	                                );
+	                            }
+                        	}, executor
+                		)
                 .thenCompose(audio ->
-                        httpClient.sendAsync(
+                        httpClient.sendAsync (
                                 createRequest(audio),
                                 HttpResponse.BodyHandlers.ofString()
-                        ).whenComplete((response, error) ->
-                                {
-									try {
-										deleteTemporaryAudio(audio);
-									} catch (IOException e) {
-										e.printStackTrace();
-									}
-								}
-                        )
-                )
+                                )
+                        		.whenComplete((response, error) ->
+                        					{
+												try {
+													 deleteTemporaryAudio(audio);
+													} catch (IOException e) {
+														e.printStackTrace();
+													}
+											 }
+                        				)
+                				)
                 .thenApplyAsync(this::toTimeline, executor);
     }
     
