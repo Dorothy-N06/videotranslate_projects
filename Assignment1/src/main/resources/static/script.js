@@ -1,120 +1,91 @@
-document.addEventListener("DOMContentLoaded", function(){
-	const startRecordingButton = document.getElementById("startRecordingButton");
-	const stopRecordingButton = document.getElementById("stopRecordingButton");
-	const audioContainer = document.getElementById("audio-container");
-	const statusMessage = document.getElementById("statusMessage");
-	const transcript = document.getElementById("transcript");
-	
-	let mediaRecorder;
-	let recorderChunks = [];
-	let isRecording = false;
-	let recordedBlob = null;
-	
-	async function startRecording(){
-		if (isRecording) {
+const fileInput = document.getElementById('file');
+const btn  = document.getElementById('btn');
+const msg  = document.getElementById('msg');
+const bar  = document.getElementById('bar');
+const fill = document.getElementById('fill');
+
+let selected = null;  
+function formatSize(bytes) {
+   if (bytes < 1024) return bytes + ' B';
+   if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+   if (bytes < 1073741824) return (bytes / 1048576).toFixed(2) + ' MB';
+   return (bytes / 1073741824).toFixed(2) + ' GB';
+    }
+   function show(text, cls) {
+       msg.textContent = text;
+       msg.className = 'msg ' + cls;
+       msg.style.display = 'block';
+     }
+	 
+	 fileInput.addEventListener('change', () => {
+		msg.style.display = 'none';
+		bar.style.display = 'none';
+		fill.style.width = '0';
+		
+		const file = fileInput.files[0];
+		if (!file) return;
+		if (!file.type.startsWith('video/')){
+			selected = null;
+			btn.disabled = true;
+			document.getElementById('info').style.display = 'none';
+			document.getElementById('preview').style.display = none;
+			show('That is not a video. Choose an mp4, mov, OR webm file', 'err');
 			return;
 		}
-		try {
-			recordedBlob = null;
-			transcript.textContent = "";
-			audioContainer.replaceChildren();
-			const stream = await navigator.mediaDevices.getUserMedia({
-				audio: true 
-			});
-			
-			console.log("Microphone stream:", stream);
-			console.log("Audio tracks:", stream.getAudioTracks());
-				
-			recorderChunks = [];
-			mediaRecorder = new MediaRecorder(stream);
-			
-
-			mediaRecorder.ondataavailable = (event) => {
-				console.log("Data available:", event.data.size);
-				
-				if (event.data.size > 0){
-					recorderChunks.push(event.data);
-				}
-			};
-			
-			
-			mediaRecorder.onstop = async () => {
-				
-			recordedBlob = new Blob(recorderChunks, {
-				type: mediaRecorder.mimeType,
-			});
-			
-			const recorderUrl = URL.createObjectURL(recordedBlob);
-			
-			const audioPreview = document.createElement("audio");
-			audioPreview.controls = true;
-			audioPreview.src = recorderUrl;
-			audioContainer.replaceChildren(audioPreview);
-			
-			mediaRecorder.stream.getTracks().forEach((track) =>{
-				track.stop();
-			});
-			
-			try {
-				statusMessage.textContent = "Uploading audio";
-				const formData = new FormData();
-				formData.append("audio",recordedBlob , "recording.webm");
-				
-				const response = await fetch("/getAudio", {
-					method: "POST",
-					body: formData
-				});
-				if (!response.ok) {
-				   if (response.status === 413) {
-				       throw new Error("The audio file is too large.");
-				    }throw new Error("Transcription could not be completed.");
-				}
-				const result = await response.json();
-				const transcriptionText = result.transcriptionText;
-				if (!transcriptionText) {
-				    throw new Error("The server response did not contain a transcript.");
-				 }
-				 document.getElementById("transcript").textContent = transcriptionText;
-				 statusMessage.textContent = "Transcription completed.";
-			} catch (error){
-				console.error("Transcription error:", error);
-				document.getElementById("transcript").textContent = "";
-				statusMessage.textContent = "Unable to transcribe this recording. Please try again.";
-			} finally {
-				isRecording = false;
-				startRecordingButton.disabled = false;
-			}
-			};
-			
-			mediaRecorder.start();
-			
-			isRecording = true;
-			startRecordingButton.disabled = true;
-			stopRecordingButton.disabled = false;
-			
-			statusMessage.textContent = "Recording...";
-			
-			
-			
-			} catch(error){
-				
-			console.log("Error starting recording: ", error);
-			statusMessage.textContent = "Cannot access microphone.";
-			}
-		}
-
-	function stopRecording(){
-		if (mediaRecorder && mediaRecorder.state === "recording"){
-			mediaRecorder.stop();
-			
-			stopRecordingButton.disabled = true;
-			statusMessage.textContent = "Preparing audio...";
-			startRecordingButton.disabled = false;
-			
-			}
-		}
 		
-		startRecordingButton.addEventListener("click", startRecording);
-		stopRecordingButton.addEventListener("click", stopRecording);
-	
-})
+		selected = file;
+		
+		document.getElementById('name').textContent = file.name;
+		document.getElementById('size').textContent = formateSize(file.name);
+		document.getElementById('type').textContent = file.type;
+		docment.getElementById('info').style.display = 'block';
+		
+		const preview = document.getElementById('preview');
+		preview.src = URL.createObjectURL(file);
+		preview.style.display = 'block';
+		btn.disabled = false;
+		show('Video selected from your device: ' + file.name, 'ok');
+	 });
+	 // --- SIMULATED upload (fills the bar in 2 seconds) ---
+	 btn.addEventListener('click', () => {
+		if (!selected) return;
+		btn.disabled = true;
+		msg.style.display = 'none';
+		bar.style.display = 'block';
+		
+		let percent = 0;
+		const timer = setInterval(() => {
+			percent += 10;
+			fill.style.width = percent + '%';
+			if (percent >= 100) {
+				clearInterval(timer);
+				done();
+			}
+		}, 200);
+		/* --- REAL upload: replace the simulation above with this ---
+		const formData = new FormData();
+		formData.append('video', selected);
+
+		const xhr = new XMLHttpRequest();
+		xhr.open('POST', '/upload');                 // your server URL
+		xhr.upload.onprogress = (e) => {
+		  fill.style.width = (e.loaded / e.total * 100) + '%';
+		};
+		xhr.onload  = () => xhr.status < 300 ? done() : fail();
+		xhr.onerror = fail;
+		xhr.send(formData);
+		*/
+	 });
+	 
+	 function done(){
+	show('Successfully selected the video from local and uploaded: ' +
+	         selected.name + ' (' + formatSize(selected.size) + ')', 'ok');
+			 
+	btn.textContent = 'Upload another video';
+	btn.disabled = false;
+	btn.onclick = () => { fileInput.value = ''; fileInput.click(); };
+	}
+	function fail() {
+	   show('Upload failed. Check your connection and try again.', 'err');
+	   btn.disabled = false;
+	 }

@@ -5,6 +5,8 @@
  * Authors:
  *   1. Simon Ratcliffe, in collaboration with GPT-5.6 Terra
  * Copyright 2026 Simon Ratcliffe
+ * 2. Xuan Dan Thuy Nguyen: I contributed the constructor for subtitle button, Configuration the subtitle labels . 
+ *  get the CC button method + set the subtitle Status method + setThe Subtitle text method
  */
 package comp3011;
 
@@ -70,8 +72,8 @@ public class VideoPlayerView {
         videoPane.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
         imageView.fitWidthProperty().bind(videoPane.widthProperty());
         imageView.fitHeightProperty().bind(videoPane.heightProperty());
-        // Configuration the subtitle labels 
         
+        // Configuration the subtitle labels 
         subtitleLabel.setWrapText(true);
         subtitleLabel.setAlignment(Pos.CENTER);
         subtitleLabel.setTextFill(Color.WHITE);
@@ -97,6 +99,7 @@ public class VideoPlayerView {
         forwardFiveButton = iconButton(createLoopIcon(true, "5"));
         stopButton = iconButton(createStopIcon());
         audioButton = iconButton(createAudioIcon(false));
+        
         // constructor for subtitleButton
         subtitleButton = new Button("CC");
         subtitleButton.setMinSize(42, 36);

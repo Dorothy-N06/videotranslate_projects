@@ -6,12 +6,25 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <h1>Speech-to-Text</h1>
-  <button id="startRecordingButton">Start Recording</button>
-  <button id="stopRecordingButton">End Recording</button>
-  <p id="statusMessage" role="status" aria-live="polite"></p>
-  <div id="audio-container"></div>
-  <div id="transcript"></div>
+	<main>
+		<h1>Upload a video</h1>
+		<p class="sub">Choose a video from your device.</p>
+		<input type="file" id="file" accept="video/*">
+		<label class="pick" for="file">Click to choose a video file</label>
+		
+		<div class="info" id="info">
+			<div><span>Name</span><span id="name"></span></div>
+			<div><span>Size</span><span id="size"></span></div>
+			<div><span>Type</span><span id="type"></span></div>
+		</div>
+		
+		<video id="preview" controls></video>
+		<div class="bar" id="bar">i id="fill"</div>
+		<div class="msg" id="msg"></div>
+		<button id="btn" disabled>Upload video</button>
+		
+		
+	</main>
 
   <script src="/script.js"></script>
 </body>

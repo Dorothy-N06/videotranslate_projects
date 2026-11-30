@@ -1,43 +1,77 @@
 body {
-  margin: 0;
-  padding: 2rem;
-  max-width: 480px;
-  margin-inline: auto;
-  font-family: "Segoe UI", sans-serif;
-  color: #1f2933;
-  background: #ffffff;
-}
+    margin: 0;
+    background: #f5f6f8;
+    color: #1c2330;
+    font-family: system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
 
-h1 { font-size: 1.4rem; margin-bottom: 1rem; }
+  .card {
+    background: #fff;
+    border: 1px solid #d5d9e0;
+    border-radius: 12px;
+    padding: 28px;
+    width: 100%;
+    max-width: 440px;
+  }
 
-button {
-  padding: 0.6rem 1.2rem;
-  margin-right: 0.75rem;
-  border: none;
-  font-size: 0.95rem;
-  cursor: pointer;
-  background: #FFc5d3;
-  color: black;
-}
+  h1 { font-size: 1.25rem; margin: 0 0 4px; }
+  .sub { margin: 0 0 20px; color: #667085; font-size: .9rem; }
 
-button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
+  /* Hide the ugly default file input */
+  input[type=file] { display: none; }
 
-#statusMessage {
-  min-height: 1.4em;
-  font-weight: 600;
-  margin-top: 1rem;
-}
+  /* The dashed box the user clicks */
+  .pick {
+    display: block;
+    border: 2px dashed #d5d9e0;
+    border-radius: 10px;
+    padding: 26px 12px;
+    text-align: center;
+    cursor: pointer;
+    color: #667085;
+  }
+  .pick:hover { border-color: #2f5bea; color: #1c2330; }
 
-#transcript {
-  min-height: 2rem;
-  margin-top: 0.5rem;
-  padding: 0.75rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.5rem;
-  background: rgb(232, 208, 231);
-}
+  /* File details box */
+  .info {
+    display: none;            /* shown by JavaScript */
+    margin-top: 18px;
+    border: 1px solid #d5d9e0;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: .92rem;
+  }
+  .info div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+  .info span:first-child { color: #667085; }
+  .info span:last-child { font-weight: 600; word-break: break-all; text-align: right; }
 
-audio { width: 100%; margin-top: 0.5rem; }
+  video { display: none; width: 100%; margin-top: 14px; border-radius: 8px; background: #000; }
+
+  /* Upload button */
+  button {
+    margin-top: 18px;
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 8px;
+    background: #2f5bea;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+
+  /* Progress bar */
+  .bar { display: none; height: 8px; background: #d5d9e0; border-radius: 99px; margin-top: 14px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: #2f5bea; transition: width .15s; }
+
+  /* Result message */
+  .msg { display: none; margin-top: 16px; padding: 12px 14px; border-radius: 8px; font-weight: 600; }
+  .msg.ok  { background: #e4f5ee; color: #12805c; }   /* green = success */
+  .msg.err { background: #fde8e8; color: #b42318; }   /* red = error */

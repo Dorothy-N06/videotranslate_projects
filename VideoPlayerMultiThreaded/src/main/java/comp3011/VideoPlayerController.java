@@ -205,8 +205,6 @@ public class VideoPlayerController {
         } else {
             view.setSubtitleStatus("Subtitles off");
         }
-        //loadDemoSubtitles();
-        
         model.play(file);
 
         if (subtitleVisible) {
@@ -313,29 +311,6 @@ public class VideoPlayerController {
 
     private void onAudioOutputStateChanged(boolean audioOutputEnabled) {
         view.showAudioEnabled(audioOutputEnabled);
-    }
-    // Testing the Subtitbles without touching the real subtitle Client. 
-    private void loadDemoSubtitles() {
-        subtitleTimeline.set(
-                new SubtitleTimeline(List.of(
-                        new SubtitleCue(
-                                0,
-                                3_000_000,
-                                "Hello! This is a subtitle test."
-                        ),
-                        new SubtitleCue(
-                                3_000_000,
-                                6_000_000,
-                                "The subtitle changes after\nthree seconds."
-                        ),
-                        new SubtitleCue(
-                                6_000_000,
-                                10_000_000,
-                                "Press S or click CC to hide it."
-                        )
-                ))
-        );
-    }
-    
+    }   
     
 }
