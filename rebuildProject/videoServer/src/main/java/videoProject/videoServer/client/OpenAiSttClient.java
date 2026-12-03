@@ -16,7 +16,7 @@ import org.springframework.web.client.RestClient;
 import videoProject.videoServer.dto.AudioData;
 import videoProject.videoServer.dto.OpenAiResponse;
 import videoProject.videoServer.dto.TranscriptionResult;
-import videoProject.videoServer.exception.SttUnavailableException;
+import videoProject.videoServer.exception.SttUpstreamException;
 
 @Component
 @Profile("cloud")
@@ -60,7 +60,7 @@ public class OpenAiSttClient implements SttClient {
 					.body(OpenAiResponse.class);
 			if (response.text() == null)
 			{
-				throw new SttUnavailableException(
+			throw new SttUpstreamException(
 			            "Cloud transcription returned no text.",
 			            null
 			    );
@@ -69,7 +69,7 @@ public class OpenAiSttClient implements SttClient {
 			return new TranscriptionResult(response.text());
 			
 		}catch(ResourceAccessException exception) {
-			throw new SttUnavailableException("Open Ai is Unavailable", exception
+			throw new SttUpstreamException("Open Ai is Unavailable", exception
 					);
 			} 
     }
