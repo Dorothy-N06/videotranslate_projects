@@ -17,6 +17,7 @@ import videoProject.videoServer.dto.AudioData;
 import videoProject.videoServer.dto.OpenAiResponse;
 import videoProject.videoServer.dto.TranscriptionResult;
 import videoProject.videoServer.exception.SttUpstreamException;
+import videoProject.videoServer.service.AdminService;
 
 @Component
 @Profile("cloud")
@@ -25,10 +26,12 @@ public class OpenAiSttClient implements SttClient {
 	private static final String MODEL = "gpt-4o-mini-transcribe";
 	private static final String TRANSCRIPTIONS_URI = "/v1/audio/transcriptions";
 	private final RestClient restClient;
+	private final AdminService adminService;
 	
-	public OpenAiSttClient (RestClient restClient) {
+	
+	public OpenAiSttClient (RestClient restClient, AdminService adminService) {
 		this.restClient = restClient;
-		
+		this.adminService = adminService;
 	}
 	
 	
@@ -47,7 +50,7 @@ public class OpenAiSttClient implements SttClient {
 		HttpEntity<ByteArrayResource> filePart = new HttpEntity<>(audioResource, fileHeaders);
 		MultiValueMap<String, Object> multipartBody =
 		        new LinkedMultiValueMap<>();
-		// 
+		
 		multipartBody.add("file", filePart);
 		multipartBody.add("model", MODEL);
 		
@@ -66,6 +69,10 @@ public class OpenAiSttClient implements SttClient {
 			    );
 			}
 			
+			adminService.recordUsage(
+					response.usage().inputTokens(), 
+					response.usage().outputTokens()
+			);
 			return new TranscriptionResult(response.text());
 			
 		}catch(ResourceAccessException exception) {
