@@ -51,12 +51,9 @@ public class AdminController {
 		return ResponseEntity.ok(stats);
 		
 	}
-	
-	
+
 	@GetMapping("/api/v1/global/usage")
 	public GlobalUsageResponse globalUsage() {
 		return serverService.getGlobalUsage();
-		
 	}
-	
-	}
+}

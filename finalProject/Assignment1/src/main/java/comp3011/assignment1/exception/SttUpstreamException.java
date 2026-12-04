@@ -8,5 +8,7 @@ public class SttUpstreamException extends RuntimeException {
 		super("OpenAI transcription request failed (upstream HTTP status: " + upstreamStatusCode + ").");
 		this.upstreamStatusCode = upstreamStatusCode;
 	}
-	public int getUpstreamStatusCode(){return upstreamStatusCode;}
+	public int getUpstreamStatusCode(){
+		return upstreamStatusCode;
+	}
 }

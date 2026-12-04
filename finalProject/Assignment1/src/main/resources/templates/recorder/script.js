@@ -24,7 +24,6 @@ document.addEventListener("DOMContentLoaded", function(){
 			
 			console.log("Microphone stream:", stream);
 			console.log("Audio tracks:", stream.getAudioTracks());
-				
 			recorderChunks = [];
 			mediaRecorder = new MediaRecorder(stream);
 			
@@ -36,8 +35,7 @@ document.addEventListener("DOMContentLoaded", function(){
 					recorderChunks.push(event.data);
 				}
 			};
-			
-			
+
 			mediaRecorder.onstop = async () => {
 				
 			recordedBlob = new Blob(recorderChunks, {
@@ -91,11 +89,7 @@ document.addEventListener("DOMContentLoaded", function(){
 			isRecording = true;
 			startRecordingButton.disabled = true;
 			stopRecordingButton.disabled = false;
-			
 			statusMessage.textContent = "Recording...";
-			
-			
-			
 			} catch(error){
 				
 			console.log("Error starting recording: ", error);
@@ -113,8 +107,7 @@ document.addEventListener("DOMContentLoaded", function(){
 			
 			}
 		}
-		
 		startRecordingButton.addEventListener("click", startRecording);
 		stopRecordingButton.addEventListener("click", stopRecording);
-	
-})
+}
+)

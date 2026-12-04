@@ -1,0 +1,140 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f4f7fb;
+}
+
+body {
+  width: min(100% - 2rem, 760px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 4rem 0;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  color: #102a56;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.04em;
+}
+
+h1::after {
+  content: "Record audio and receive a transcript";
+  display: block;
+  margin-top: 0.75rem;
+  color: #60708c;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.button {
+  min-width: 9rem;
+  margin: 1.75rem 0.65rem 0 0;
+  padding: 0.85rem 1.2rem;
+  border: 0;
+  border-radius: 0.7rem;
+  color: #ffffff;
+  background: #1d4ed8;
+  box-shadow: 0 5px 13px rgb(29 78 216 / 22%);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.button:hover:not(:disabled) {
+  background: #1e40af;
+  box-shadow: 0 8px 16px rgb(29 78 216 / 28%);
+  transform: translateY(-2px);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+#stopRecordingButton {
+  background: #c2410c;
+  box-shadow: 0 5px 13px rgb(194 65 12 / 20%);
+}
+
+#stopRecordingButton:hover:not(:disabled) {
+  background: #9a3412;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+  box-shadow: none;
+}
+
+.button:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
+#statusMessage {
+  min-height: 3rem;
+  margin: 1.5rem 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid #cfe0ff;
+  border-radius: 0.7rem;
+  color: #1e40af;
+  background: #eff6ff;
+  font-weight: 600;
+}
+
+#audio-container:empty {
+  display: none;
+}
+
+#audio-container {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1px solid #dce3ef;
+  border-radius: 0.8rem;
+  background: #ffffff;
+}
+
+#audio-container audio {
+  display: block;
+  width: 100%;
+}
+
+#transcript {
+  display: block;
+  width: 100%;
+  min-height: 15rem;
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.8rem;
+  color: #172033;
+  background: #ffffff;
+  box-shadow: 0 8px 25px rgb(15 23 42 / 7%);
+  font: inherit;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+#transcript::placeholder {
+  color: #94a3b8;
+}
+
+@media (max-width: 520px) {
+  body {
+    width: min(100% - 1.25rem, 760px);
+    padding: 2.25rem 0;
+  }
+
+  .button {
+    width: 100%;
+    margin-right: 0;
+  }
+}

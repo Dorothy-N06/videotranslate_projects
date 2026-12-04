@@ -74,15 +74,12 @@ public class ServerService {
 			inputTokens.addAndGet(input);
 			outputTokens.addAndGet(output);	
 		}
-	
-	
 	//Calculate how long the server run.
 	public UptimeResponse getUptime() {
 		Instant utcNow = Instant.now();
 		double severUptimeSeconds = Duration.between(utcServerStart, utcNow).toMillis()/1000.0;
 		return new UptimeResponse( utcServerStart, utcNow, severUptimeSeconds);
 	}
-	
 	//Encapsulate the current total token count into a DTO.
 	public GlobalStatsResponse getGlobalStats() {
 		return new GlobalStatsResponse (inputTokens.get(), outputTokens.get());

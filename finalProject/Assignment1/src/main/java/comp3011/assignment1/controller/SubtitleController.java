@@ -11,17 +11,18 @@ import java.io.IOException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.multipart.MultipartFile;
 
+
 @RestController
 public class SubtitleController {
 	private final SubtitleService subtitleService;
+
 	public SubtitleController(SubtitleService subtitleService) {
 		this.subtitleService = subtitleService;
 	}
 	//Create POST /api/v1/subtitles receive the multipart part name audio
 	@PostMapping(
 			value = "/api/v1/subtitles", 
-			consumes = MediaType.MULTIPART_FORM_DATA_VALUE
-	)
+			consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 	
 	public ResponseEntity<SubtitleResponse> createSubtitle(
 			
@@ -35,7 +36,6 @@ public class SubtitleController {
 			// return bad request 400; 
 			return ResponseEntity.badRequest().body(null);
 		}
-		
 		AudioUpload audio = new AudioUpload(
 				audioFile.getBytes(),
 				audioFile.getOriginalFilename(),
@@ -43,5 +43,4 @@ public class SubtitleController {
 				);
 		return ResponseEntity.ok(subtitleService.createSubtitle(audio));
 	}
-	
 }

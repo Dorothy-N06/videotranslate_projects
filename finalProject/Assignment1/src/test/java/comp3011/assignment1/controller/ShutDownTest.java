@@ -16,7 +16,6 @@ public class ShutDownTest {
     @Test
     void returns202ForShutdownRequest() {
     	ServerService serverService = new ServerService(() -> {});
-
         MockHttpServletRequest request = new MockHttpServletRequest();
         request.setRequestURI("/api/v1/admin/shutdown");
 

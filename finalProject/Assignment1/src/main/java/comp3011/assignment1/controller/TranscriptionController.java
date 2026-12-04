@@ -26,6 +26,7 @@ public class TranscriptionController {
 		if (audioFile == null || audioFile.isEmpty()) {
 		    return ResponseEntity.badRequest().build();
 		}
+
 		
 		byte[] byteFile = audioFile.getBytes();
 		String nameFile = audioFile.getOriginalFilename();

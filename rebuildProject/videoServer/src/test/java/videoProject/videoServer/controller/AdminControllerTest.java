@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.mock.web.MockHttpServletRequest;
 
 import videoProject.videoServer.dto.ShutdownResponse;
+import videoProject.videoServer.exception.ErrorResponse;
 import videoProject.videoServer.service.AdminService;
 
 public class AdminControllerTest {
@@ -32,7 +33,14 @@ public class AdminControllerTest {
         request.setRequestURI("/api/v1/admin/shutdown");
 
         AdminController controller = new AdminController(adminService);
-
+        // request shutdown once
         controller.shutdown(request);
-	
+        ResponseEntity<?> response = controller.shutdown(request);
+        assertEquals(409, response.getStatusCode().value());
+
+        ErrorResponse body = (ErrorResponse) response.getBody();
+        assertEquals(409, body.status());
+        assertEquals("Graceful shutdown is already in progress.", body.message());
+        assertEquals("/api/v1/admin/shutdown", body.path());
+    };
 }

@@ -16,6 +16,6 @@ public class TranscriptionService {
 	}
 	
 	public TranscriptionResult transcribe(AudioUpload audio) {
-		return sttClient.transcribe(audio);
+		return sttClient.transcribe(audio)
 	}
 }
