@@ -8,7 +8,9 @@
  *
  * Copyright 2026 Simon Ratcliffe
  */
-package comp3011;
+package comp3011.controller;
+
+import comp3011.app.VideoPlayerApp;
 
 import java.io.File;
 import java.util.ArrayList;

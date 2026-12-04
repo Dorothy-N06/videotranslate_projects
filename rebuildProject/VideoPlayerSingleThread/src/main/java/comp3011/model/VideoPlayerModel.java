@@ -8,7 +8,11 @@
  *
  * Copyright 2026 Simon Ratcliffe
  */
-package comp3011;
+package comp3011.model;
+
+import comp3011.audio.AudioPlayer;
+import comp3011.controller.VideoPlayerController;
+import comp3011.effect.FrameProcessor;
 
 import java.io.File;
 import java.util.ArrayDeque;

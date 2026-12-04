@@ -8,7 +8,10 @@
  *
  * Copyright 2026 Simon Ratcliffe
  */
-package comp3011;
+package comp3011.effect;
+
+import comp3011.model.InfoFrame;
+import comp3011.model.InfoVideo;
 
 import java.nio.ByteBuffer;
 import java.util.Random;
