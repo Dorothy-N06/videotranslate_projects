@@ -4,11 +4,13 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.concurrent.atomic.LongAdder;
+
+import org.springframework.stereotype.Service;
 
 import videoProject.videoServer.dto.GlobalStatsResponse;
 import videoProject.videoServer.dto.UptimeResponse;
 
+@Service
 public class AdminService {
 	//Save the server time that it runs. 
 	private final Instant utcServerStart = Instant.now(); 
