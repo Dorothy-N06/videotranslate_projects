@@ -5,6 +5,9 @@ import java.time.Instant;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.SpringApplication;
+import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Service;
 
 import videoProject.videoServer.dto.GlobalStatsResponse;
@@ -18,6 +21,12 @@ public class AdminService {
 	private final AtomicLong outputTokens = new AtomicLong(0);
 	private final AtomicBoolean shutdownRequested = new AtomicBoolean(false);
 	private final Runnable shutdownAction;
+	
+	@Autowired
+	 public AdminService(ApplicationContext applicationContext) {
+	        this.shutdownAction = () ->
+	            SpringApplication.exit(applicationContext, () -> 0);
+	    }
 	
 	public AdminService(Runnable shutdownAction) {
 		this.shutdownAction = shutdownAction;
